@@ -9,6 +9,8 @@ export const site = {
     linktree: 'https://linktr.ee/troward',
     rss: '/writing/rss.xml',
   },
+  /** Google Analytics 4 measurement ID from the Firebase project (G-…). Empty turns analytics and the consent banner off. */
+  analyticsId: '',
 } as const;
 
 export const nav = [

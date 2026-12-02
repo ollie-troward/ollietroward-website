@@ -1,0 +1,123 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { site } from '../data/site';
+---
+
+<Base title="Privacy" description="What ollietroward.com collects, and how to change your analytics choice.">
+  <PageHeader prompt="cat privacy.md" title="Privacy" />
+  <div class="prose">
+    <p>
+      This site is run by {site.name}. It has no accounts, no comments, no adverts and no forms, so the only data in
+      play is about visits.
+    </p>
+
+    <h2>Analytics</h2>
+    <p>
+      If you say yes, the site uses Google Analytics to count visits: which pages are read, roughly where from, on what
+      kind of device and how you arrived. If you say no, or ignore the question, Google Analytics is never loaded and
+      no analytics cookies are set.
+    </p>
+    <p>
+      With your consent, Google Analytics sets two cookies, <code>_ga</code> and <code>_ga_&lt;id&gt;</code>, to tell
+      repeat visits apart. They last up to two years. Advertising features and Google signals are switched off, and
+      nothing is used for adverts.
+    </p>
+    <p>
+      Your choice is stored in your browser's local storage, not in a cookie, so the site doesn't ask on every page.
+    </p>
+
+    <div class="choice mono">
+      <p>
+        <span class="prompt">$</span> analytics: <span data-consent-status>not chosen</span>
+      </p>
+      <button type="button" data-consent-reset>change my choice</button>
+    </div>
+
+    <h2>Hosting</h2>
+    <p>
+      The site is hosted on Firebase Hosting, part of Google Cloud. Like any web host, it processes your IP address
+      and browser details to deliver the pages.
+    </p>
+
+    <h2>Questions</h2>
+    <p>
+      To ask about your data or have it removed, contact me on <a href={site.links.linkedin} rel="me">LinkedIn</a>.
+      Google explains how it handles Analytics data in its <a href="https://policies.google.com/privacy">privacy
+      policy</a>.
+    </p>
+  </div>
+</Base>
+
+<script is:inline>
+  (() => {
+    const status = document.querySelector('[data-consent-status]');
+    const button = document.querySelector('[data-consent-reset]');
+    const labels = { granted: 'yes', denied: 'no' };
+    const render = () => {
+      const value = window.analyticsConsent?.get();
+      status.textContent = labels[value] ?? 'not chosen';
+    };
+    const start = () => {
+      if (!window.analyticsConsent) {
+        status.textContent = 'off';
+        button.hidden = true;
+        return;
+      }
+      render();
+      button.addEventListener('click', () => {
+        window.analyticsConsent.reset();
+        render();
+      });
+      document.querySelectorAll('[data-consent]').forEach((el) => el.addEventListener('click', () => setTimeout(render)));
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+    else start();
+  })();
+</script>
+
+<style>
+  .prose {
+    max-width: 680px;
+    padding-bottom: 80px;
+  }
+
+  .prose > :first-child {
+    margin-top: 0;
+  }
+
+  .choice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    align-items: center;
+    padding: 14px 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+  }
+
+  .choice p {
+    margin: 0;
+  }
+
+  button {
+    font: inherit;
+    padding: 6px 14px;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  button[hidden] {
+    display: none;
+  }
+</style>

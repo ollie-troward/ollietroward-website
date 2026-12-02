@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { site, nav } from '../data/site';
+import Analytics from '../components/Analytics.astro';
 
 interface Props {
   title?: string;
@@ -85,9 +86,11 @@ const canonical = new URL(path, Astro.site);
           <li><a href={site.links.github} rel="me">github</a></li>
           <li><a href={site.links.linktree} rel="me">linktree</a></li>
           <li><a href={site.links.rss}>rss</a></li>
+          <li><a href="/privacy">privacy</a></li>
         </ul>
       </div>
     </footer>
+    <Analytics />
   </body>
 </html>
 
