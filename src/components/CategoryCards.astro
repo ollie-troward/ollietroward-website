@@ -1,0 +1,67 @@
+---
+import { categories, categoryInfo } from '../data/categories';
+
+const cards = categories.filter((c) => categoryInfo[c].card);
+---
+
+<ul class="cards">
+  {
+    cards.map((category) => (
+      <li>
+        <a href={`/writing/${category}`}>
+          <span class="name mono" style={`color: ${categoryInfo[category].colour}`}>
+            <span class="emoji" aria-hidden="true">{categoryInfo[category].emoji}</span>
+            {category}/
+          </span>
+          <span class="description">{categoryInfo[category].description}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+
+  a {
+    height: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--text);
+  }
+
+  a:hover {
+    text-decoration: none;
+    border-color: var(--dot);
+  }
+
+  a:hover .name {
+    text-decoration: underline;
+  }
+
+  .name {
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .emoji {
+    margin-right: 0.5ch;
+  }
+
+  .description {
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>

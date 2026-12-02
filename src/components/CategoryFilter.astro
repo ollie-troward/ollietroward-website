@@ -1,0 +1,57 @@
+---
+import { categories, categoryInfo, type Category } from '../data/categories';
+
+interface Props {
+  current?: Category;
+}
+
+const { current } = Astro.props;
+---
+
+<nav aria-label="Categories" class="filter mono">
+  <ul>
+    <li><a href="/writing" aria-current={current ? undefined : 'page'}>all</a></li>
+    {
+      categories.map((c) => (
+        <li>
+          <a href={`/writing/${c}`} aria-current={current === c ? 'page' : undefined}>
+            <span aria-hidden="true">{categoryInfo[c].emoji} </span>
+            {c}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  a {
+    display: inline-block;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  a:hover {
+    color: var(--text);
+    text-decoration: none;
+    border-color: var(--dot);
+  }
+
+  a[aria-current='page'] {
+    color: var(--bg);
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+</style>

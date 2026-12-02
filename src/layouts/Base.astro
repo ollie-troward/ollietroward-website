@@ -1,0 +1,156 @@
+---
+import '../styles/global.css';
+import { site, nav } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Path to the Open Graph image, for example /og/my-post.png. */
+  image?: string;
+  type?: 'website' | 'article';
+  /** Structured data objects, each rendered as its own JSON-LD script. */
+  jsonLd?: object[];
+  publishedTime?: Date;
+  /** Footer exit code: 0 everywhere, 1 on the 404. */
+  exitCode?: 0 | 1;
+}
+
+const { title, description = site.description, image = '/og/default.png', type = 'website', jsonLd = [], publishedTime, exitCode = 0 } = Astro.props;
+const imageUrl = new URL(image, Astro.site);
+const pageTitle = title ? `${title} · ${site.name}` : `${site.name}: ${site.headline}`;
+// Builds use file format (about.html), so strip the extension for clean URLs.
+const path = Astro.url.pathname.replace(/(\/index)?\.html$/, '').replace(/\/$/, '') || '/';
+const canonical = new URL(path, Astro.site);
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0E1116" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name}: writing`} href={site.links.rss} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title ?? pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_GB" />
+    {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title ?? pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav aria-label="Main" class="wrap mono">
+        <a href="/" class="brand" aria-current={path === '/' ? 'page' : undefined}>~/ollie<span class="prompt">_</span></a>
+        <ul>
+          {
+            nav.map(({ href, label }) => (
+              <li>
+                <a href={href} aria-current={path === href || path.startsWith(`${href}/`) ? 'page' : undefined}>
+                  {label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap mono">
+        <p>exit {exitCode} · © {site.name}</p>
+        <ul>
+          <li><a href={site.links.linkedin} rel="me">linkedin</a></li>
+          <li><a href={site.links.github} rel="me">github</a></li>
+          <li><a href={site.links.linktree} rel="me">linktree</a></li>
+          <li><a href={site.links.rss}>rss</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--border);
+  }
+
+  nav {
+    padding-block: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 15px;
+  }
+
+  nav ul,
+  .site-footer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  nav ul {
+    gap: 24px;
+  }
+
+  .brand {
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  nav ul a {
+    color: var(--text-muted);
+  }
+
+  nav ul a:hover,
+  nav ul a[aria-current='page'] {
+    color: var(--text);
+  }
+
+  .site-footer {
+    border-top: 1px solid var(--border);
+  }
+
+  .site-footer div {
+    padding-block: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--text-faint);
+  }
+
+  .site-footer p {
+    margin: 0;
+  }
+
+  .site-footer ul {
+    gap: 20px;
+  }
+</style>
