@@ -1,0 +1,70 @@
+---
+import { categoryInfo } from '../data/categories';
+import { isoDate, type Post } from '../lib/writing';
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+---
+
+<ol class="log">
+  {
+    posts.map((post) => (
+      <li>
+        <article>
+          <time class="mono" datetime={isoDate(post.data.date)}>
+            {isoDate(post.data.date)}
+          </time>
+          <h3>
+            <a href={`/writing/${post.id}`}>{post.data.title}</a>
+          </h3>
+          <a class="tag mono" href={`/writing/${post.data.category}`} style={`color: ${categoryInfo[post.data.category].colour}`}>
+            <span aria-hidden="true">{categoryInfo[post.data.category].emoji} </span>#{post.data.category}
+          </a>
+        </article>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .log {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  article {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 24px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border-subtle);
+    align-items: baseline;
+  }
+
+  time {
+    width: 110px;
+    font-size: 13px;
+    color: var(--text-faint);
+  }
+
+  h3 {
+    flex: 999 1 380px;
+    min-width: 0;
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  h3 a {
+    color: var(--text);
+  }
+
+  .tag {
+    font-size: 13px;
+  }
+</style>

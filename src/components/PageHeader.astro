@@ -1,0 +1,49 @@
+---
+interface Props {
+  prompt: string;
+  title: string;
+  lead?: string;
+}
+
+const { prompt, title, lead } = Astro.props;
+---
+
+<header class="page-header">
+  <p class="mono" aria-hidden="true"><span class="prompt">$</span> {prompt}</p>
+  <h1>{title}</h1>
+  {lead && <p class="lead">{lead}</p>}
+  <slot />
+</header>
+
+<style>
+  .page-header {
+    padding: 64px 0 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .mono {
+    font-size: 15px;
+    color: var(--text-muted);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(32px, 5vw, 44px);
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .lead {
+    max-width: 680px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+</style>

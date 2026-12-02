@@ -1,0 +1,132 @@
+---
+import Base from '../layouts/Base.astro';
+import NowPanel from '../components/NowPanel.astro';
+import CategoryCards from '../components/CategoryCards.astro';
+import PostLog from '../components/PostLog.astro';
+import { Image } from 'astro:assets';
+import portrait from '../assets/ollie-troward.png';
+import { getPublishedPosts } from '../lib/writing';
+import { personSchema } from '../lib/schema';
+
+const recent = (await getPublishedPosts()).slice(0, 6);
+---
+
+<Base jsonLd={[personSchema()]}>
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="intro">
+      <p class="mono prompt" aria-hidden="true">$ whoami</p>
+      <div class="title">
+        <Image src={portrait} alt="Ollie Troward, smiling" width={96} height={96} densities={[1, 2]} class="portrait" loading="eager" />
+        <h1 id="hero-h">Hi, I'm Ollie. I still read the code.</h1>
+      </div>
+      <p class="lead">
+        I look after engineering teams and the people who lead them. I write about what makes teams work, keeping
+        good habits as things grow, and the odd evening spent taking old games apart to see how they tick.
+      </p>
+    </div>
+    <NowPanel />
+  </section>
+
+  <section class="block" aria-labelledby="cat-h">
+    <h2 id="cat-h" class="mono"><span aria-hidden="true">$ </span>ls ./writing</h2>
+    <CategoryCards />
+  </section>
+
+  <section class="block log-block" aria-labelledby="log-h">
+    <h2 id="log-h" class="mono"><span aria-hidden="true">$ </span>git log --oneline posts</h2>
+    {recent.length > 0 ? <PostLog posts={recent} /> : <p class="mono empty">fatal: no commits yet</p>}
+    <p class="mono more"><a href="/writing">cd ./writing →</a></p>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding: 80px 0 64px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .intro {
+    flex: 999 1 460px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .intro p {
+    margin: 0;
+  }
+
+  .intro .mono {
+    font-size: 15px;
+  }
+
+  .title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px 24px;
+  }
+
+  .portrait {
+    flex: none;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    object-fit: cover;
+  }
+
+  h1 {
+    flex: 1 1 280px;
+    margin: 0;
+    font-size: clamp(36px, 6vw, 54px);
+    line-height: 1.08;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .lead {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+
+  .block {
+    padding: 48px 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .log-block {
+    padding-bottom: 80px;
+    gap: 8px;
+  }
+
+  .log-block h2 {
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+
+  .empty,
+  .more {
+    font-size: 14px;
+    color: var(--text-faint);
+  }
+
+  .more {
+    margin: 16px 0 0;
+  }
+</style>

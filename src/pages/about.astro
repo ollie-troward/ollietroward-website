@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { site } from '../data/site';
+import { personSchema } from '../lib/schema';
+import portrait from '../assets/ollie-troward.png';
+---
+
+<Base title="About" jsonLd={[personSchema()]} description="About Ollie Troward: engineering leader across retail, consumer apps and consultancy, who still reads the code.">
+  <PageHeader prompt="cat about.md" title="About" />
+  <div class="about">
+    <Image src={portrait} alt="Ollie Troward, smiling" width={160} height={160} densities={[1, 2]} class="portrait" />
+    <div class="prose">
+      <p>
+        I'm Ollie Troward. I look after engineering teams and the people who lead them, and
+        I'm currently with a technology consultancy.
+      </p>
+      <p>
+        I started out as a web developer, wrote a lot of PHP, and worked my way through lead and management roles at a
+        major UK retailer, from a single delivery team to heading up engineering for in-store technology. After that I
+        led product engineering teams at a dating app company, and spent time as a technical lead at a fashion
+        retailer.
+      </p>
+      <p>
+        Along the way I've cared most about the same few things: teams that pair and test properly, leaders who grow
+        other leaders, and keeping close enough to the code to know when something smells off.
+      </p>
+      <p>
+        Outside work I take old games apart to see how they tick, try to stay fit, and live in Tewkesbury.
+      </p>
+      <p>
+        The best place to find me is <a href={site.links.linkedin} rel="me">LinkedIn</a>.
+        My side projects live on <a href={site.links.github} rel="me">GitHub</a>.
+      </p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .about {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: flex-start;
+    padding-bottom: 80px;
+  }
+
+  .portrait {
+    flex: none;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+  }
+
+  .prose {
+    flex: 1 1 420px;
+    max-width: 680px;
+  }
+
+  .prose > :first-child {
+    margin-top: 0;
+  }
+</style>

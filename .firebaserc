@@ -1,0 +1,13 @@
+{
+  "projects": {
+    "default": "ollietroward-58537"
+  },
+  "targets": {
+    "ollietroward-58537": {
+      "hosting": {
+        "main": ["ollietroward-58537"],
+        "blog": ["blog-ollietroward"]
+      }
+    }
+  }
+}

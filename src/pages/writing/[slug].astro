@@ -1,0 +1,61 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import CategoryFilter from '../../components/CategoryFilter.astro';
+import PostLog from '../../components/PostLog.astro';
+import PostLayout from '../../layouts/Post.astro';
+import { categories, categoryInfo, type Category } from '../../data/categories';
+import { getPublishedPosts, type Post } from '../../lib/writing';
+
+type Props = { kind: 'category'; category: Category; posts: Post[] } | { kind: 'post'; post: Post };
+
+// Category listings and posts share /writing/<name>, so both come from one route.
+export const getStaticPaths = (async () => {
+  const posts = await getPublishedPosts();
+  const clash = posts.find((p) => (categories as readonly string[]).includes(p.id));
+  if (clash) throw new Error(`Post slug "${clash.id}" clashes with a category name.`);
+
+  return [
+    ...categories.map((category) => ({
+      params: { slug: category },
+      props: { kind: 'category' as const, category, posts: posts.filter((p) => p.data.category === category) },
+    })),
+    ...posts.map((post) => ({ params: { slug: post.id }, props: { kind: 'post' as const, post } })),
+  ];
+}) satisfies GetStaticPaths;
+
+const props = Astro.props as Props;
+const rendered = props.kind === 'post' ? await render(props.post) : undefined;
+---
+
+{
+  props.kind === 'category' ? (
+    <Base title={`Writing: ${props.category}`} description={`Posts by Ollie Troward on ${categoryInfo[props.category].description.toLowerCase()}.`}>
+      <PageHeader prompt={`ls ./writing/${props.category}`} title={`${categoryInfo[props.category].emoji} ${props.category}`} lead={categoryInfo[props.category].description}>
+        <CategoryFilter current={props.category} />
+      </PageHeader>
+      <section class="list" aria-label="Posts">
+        {props.posts.length > 0 ? <PostLog posts={props.posts} /> : <p class="mono empty">Nothing here yet.</p>}
+      </section>
+    </Base>
+  ) : (
+    rendered && (
+      <PostLayout post={props.post}>
+        <rendered.Content />
+      </PostLayout>
+    )
+  )
+}
+
+<style>
+  .list {
+    padding-bottom: 80px;
+  }
+
+  .empty {
+    color: var(--text-faint);
+    font-size: 14px;
+  }
+</style>

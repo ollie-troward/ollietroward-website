@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import CategoryFilter from '../../components/CategoryFilter.astro';
+import PostLog from '../../components/PostLog.astro';
+import { getPublishedPosts } from '../../lib/writing';
+
+const posts = await getPublishedPosts();
+---
+
+<Base title="Writing" description="Everything Ollie Troward has written on engineering leadership, practice, modding and wellbeing, newest first.">
+  <PageHeader prompt="git log --oneline posts" title="Writing" lead="Leadership, engineering practice, the odd old game, and keeping your head straight. Newest first.">
+    <CategoryFilter />
+  </PageHeader>
+  <section class="list" aria-label="Posts">
+    <PostLog posts={posts} />
+  </section>
+</Base>
+
+<style>
+  .list {
+    padding-bottom: 80px;
+  }
+</style>
