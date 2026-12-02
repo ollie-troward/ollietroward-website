@@ -17,5 +17,7 @@ export const GET: APIRoute = async (context) => {
       link: `/writing/${post.id}`,
     })),
     customData: '<language>en-gb</language>',
+    // Match the site's URLs, which never end in a slash.
+    trailingSlash: false,
   });
 };
