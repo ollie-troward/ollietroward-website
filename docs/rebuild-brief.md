@@ -99,7 +99,7 @@ Planned posts (not part of this rebuild): Beatrix in Ivalice Chronicles write-up
 - Canonical URL on every page; `site` set to `https://ollietroward.com`.
 - `@astrojs/sitemap`, RSS feed at `/writing/rss.xml`, `robots.txt`.
 - Unique title and meta description per page; Open Graph and Twitter card tags; generated Open Graph image per post.
-- JSON-LD: `Person` on `/` and `/about` (`name`: Ollie Troward, `jobTitle`, no `worksFor`, `sameAs`: LinkedIn `https://www.linkedin.com/in/ollie-troward` and GitHub `https://github.com/ollie-troward`); `BlogPosting` on each post with author linked to the Person.
+- JSON-LD: `Person` on `/` and `/about` (`name`: Ollie Troward, `jobTitle`, no `worksFor`, `sameAs`: LinkedIn `https://www.linkedin.com/in/ollie-troward` GitHub `https://github.com/ollie-troward` and Linktree `https://linktr.ee/troward`); `BlogPosting` on each post with author linked to the Person.
 - No `llms.txt` or other special AI files needed; Google does not use them.
 
 ## Firebase

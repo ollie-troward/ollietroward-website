@@ -13,7 +13,7 @@ export function personSchema() {
     url: `${origin}/`,
     image: `${origin}/og/default.png`,
     jobTitle: 'Engineering Leader',
-    sameAs: [site.links.linkedin, site.links.github],
+    sameAs: [site.links.linkedin, site.links.github, site.links.linktree],
   };
 }
 

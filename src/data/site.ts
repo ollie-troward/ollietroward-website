@@ -6,6 +6,7 @@ export const site = {
   links: {
     linkedin: 'https://www.linkedin.com/in/ollie-troward',
     github: 'https://github.com/ollie-troward',
+    linktree: 'https://linktr.ee/troward',
     rss: '/writing/rss.xml',
   },
 } as const;
