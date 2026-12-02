@@ -46,6 +46,8 @@ Content updates often arrive from Ollie's phone as short instructions. Turn them
 - `src/lib/`: post queries, JSON-LD builders and the Open Graph renderer.
 - `src/styles/global.css`: design tokens from Terminal Revival and long-form `.prose` styles.
 - `firebase.json`, `.firebaserc`: hosting targets `main` (ollietroward.com, serves `dist/`) and `blog` (blog.ollietroward.com, redirects only, placeholder in `firebase/blog-redirects/`).
+- `.github/workflows/`: Firebase deploys. Pull requests run check and build, then deploy a preview of the main site and comment its URL. Merging to `main` deploys both targets live. The service account key is the `FIREBASE_SERVICE_ACCOUNT_OLLIETROWARD_58537` repo secret.
+- `.nvmrc`: Node version for CI (Astro needs 22.23.4 or later).
 - `design/terminal-revival/`: the design reference. `docs/rebuild-brief.md`: decisions and history of the rebuild.
 
 ## Adding a post
