@@ -65,6 +65,7 @@ Drafts live in `src/content/writing/` with `draft: true`. Current drafts:
 - `technical-leadership.md`: The Craft of Technical Leadership.
 - `how-radically-candor-am-i.md`: How Radically Candor am I. Its matrix images come from Kim Scott's book and must be replaced with Ollie's own drawings before it publishes.
 - `why-do-we-pair-tech-talk.md`: Why Do We Pair. The talk recording is lost, so it needs rewriting as a written post before it publishes.
+- `beatrix-in-ivalice-chronicles.md`: Beatrix in Ivalice Chronicles. Has `[TODO Ollie: …]` placeholders (FFIX history, toolkit name, sprite author, screenshots) to fill before it publishes.
 
 To publish one:
 
