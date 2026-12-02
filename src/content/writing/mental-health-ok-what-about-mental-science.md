@@ -7,6 +7,10 @@ draft: false
 ---
 If you stumbled across this post looking for a different Troward, then I apologise in advance. But to answer your question **yes**, I am related to the Thomas Troward and **yes**, he’s my Great-Great Grandfather.
 
+![Side-by-side portraits: Ollie Troward smiling in a white polo shirt, and a painted portrait of his great-great-grandfather Thomas Troward with a grey moustache and dark suit](../../assets/writing/mental-health-ok-what-about-mental-science/ollie-and-thomas-troward.jpg)
+
+*Probably wouldn’t be able to pull off that killer moustache but hopefully some of the similarities are there.*
+
 ### What is Mental Science?
 
 It’s an uncommon term these days but can be defined in modern terms a form of Cognitive Science or more commonly known Psychological Science, which is rooted in the study of the concepts of Psychology itself. However, the term Mental Science came about a long time ago, where society wasn’t necessarily gifted in the social awareness we have of our minds and mental state today.
