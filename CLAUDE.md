@@ -4,7 +4,7 @@ Personal site of Ollie Troward: profile homepage plus writing, built with Astro 
 
 Read these before doing anything:
 - `STYLE.md`: house style for all copy, commit messages and pull requests.
-- `docs/rebuild-brief.md`: decisions, migration map and build plan for the current rebuild.
+- `docs/rebuild-brief.md`: decisions and history from the Astro rebuild (finished December 2026). Background only; this file and `STYLE.md` win where they differ.
 
 ## Guardrails (non-negotiable)
 
@@ -20,7 +20,7 @@ Read these before doing anything:
 2. Small, focused commits with UK spelling.
 3. Run `npm run build` and `npm run check` before opening a pull request; both must pass with no warnings.
 4. Open a pull request; GitHub Actions deploys a Firebase preview channel and comments the URL.
-5. Ollie reviews the preview and merges; merge to `main` deploys live.
+5. Ollie reviews the preview and merges; merge to `main` deploys live. Never deploy by any other route (no `firebase deploy` from a session); the merge is the deploy.
 
 Content updates often arrive from Ollie's phone as short instructions. Turn them into a branch and a pull request with a clear description of what changed.
 
@@ -57,3 +57,21 @@ Content updates often arrive from Ollie's phone as short instructions. Turn them
 3. Build, check, open a pull request. The Open Graph image, sitemap entry and RSS item are generated automatically.
 
 When editing the content of a published post, keep `date` as the original publish date and set `updated` to the date of the edit (ISO 8601). Both show on the post and in its structured data. Typo-only fixes do not need `updated`.
+
+## Publishing a draft
+
+Drafts live in `src/content/writing/` with `draft: true`. Current drafts:
+
+- `technical-leadership.md`: The Craft of Technical Leadership.
+- `how-radically-candor-am-i.md`: How Radically Candor am I. Its matrix images come from Kim Scott's book and must be replaced with Ollie's own drawings before it publishes.
+- `why-do-we-pair-tech-talk.md`: Why Do We Pair. The talk recording is lost, so it needs rewriting as a written post before it publishes.
+
+To publish one:
+
+1. Branch `post/<slug>`.
+2. Make the edits Ollie asks for, following `STYLE.md` (no employer names, no colleague names, own or licensed images only, a one or two sentence `summary`).
+3. Set `draft: false` and set `date` to the publish date. Drafts were never live, so they take their real publish date, not the old Hugo date.
+4. Build and check, then open a pull request titled `Publish: <post title>` with what changed and what to check in the preview.
+5. Ollie reviews the preview link the bot comments on the pull request and merges.
+
+If a published post's slug matches an old blog URL, add it to the redirect regex for the `blog` target in `firebase.json` so `/posts/<slug>` lands on the new post.
