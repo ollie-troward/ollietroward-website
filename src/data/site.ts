@@ -10,7 +10,7 @@ export const site = {
     rss: '/writing/rss.xml',
   },
   /** Google Analytics 4 measurement ID from the Firebase project (G-…). Empty turns analytics and the consent banner off. */
-  analyticsId: '',
+  analyticsId: 'G-8KGZ2FY57Y',
 } as const;
 
 export const nav = [
