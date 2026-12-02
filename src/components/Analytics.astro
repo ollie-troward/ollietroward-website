@@ -1,0 +1,174 @@
+---
+// Google Analytics 4 (gtag.js), loaded only after the visitor opts in.
+// Nothing is requested from Google and no cookies are set until they accept.
+// The choice is kept in localStorage under `analytics-consent` ('granted' or 'denied').
+import { site } from '../data/site';
+
+const id = site.analyticsId;
+---
+
+{
+  id && (
+    <>
+      <div class="consent mono" role="region" aria-label="Analytics consent" hidden>
+        <p>
+          <span class="prompt">$</span> analytics? Google Analytics counts visits using cookies, only if you say yes.{' '}
+          <a href="/privacy">privacy</a>
+        </p>
+        <div class="choices">
+          <button type="button" data-consent="granted">yes</button>
+          <button type="button" data-consent="denied">no</button>
+        </div>
+      </div>
+
+      <script is:inline define:vars={{ id }}>
+        (() => {
+          const KEY = 'analytics-consent';
+          const read = () => {
+            try {
+              return localStorage.getItem(KEY);
+            } catch {
+              return null;
+            }
+          };
+          const write = (value) => {
+            try {
+              if (value) localStorage.setItem(KEY, value);
+              else localStorage.removeItem(KEY);
+            } catch {}
+          };
+
+          const load = () => {
+            if (window.__analyticsLoaded) return;
+            window.__analyticsLoaded = true;
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () {
+              window.dataLayer.push(arguments);
+            };
+            window.gtag('consent', 'default', {
+              analytics_storage: 'granted',
+              ad_storage: 'denied',
+              ad_user_data: 'denied',
+              ad_personalization: 'denied',
+            });
+            window.gtag('js', new Date());
+            window.gtag('config', id, { allow_google_signals: false, allow_ad_personalization_signals: false });
+            const script = document.createElement('script');
+            script.async = true;
+            script.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
+            document.head.appendChild(script);
+          };
+
+          // Removes Google Analytics cookies when consent is withdrawn.
+          const clearCookies = () => {
+            const host = location.hostname;
+            const domains = ['', host, `.${host}`, `.${host.split('.').slice(-2).join('.')}`];
+            document.cookie.split(';').forEach((cookie) => {
+              const name = cookie.split('=')[0].trim();
+              if (!name.startsWith('_ga')) return;
+              domains.forEach((domain) => {
+                document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domain ? `; domain=${domain}` : ''}`;
+              });
+            });
+          };
+
+          const banner = () => document.querySelector('.consent');
+
+          const choose = (value) => {
+            const previous = read();
+            write(value);
+            const el = banner();
+            if (el) el.hidden = true;
+            if (value === 'granted') load();
+            if (value === 'denied' && previous === 'granted') {
+              clearCookies();
+              location.reload();
+            }
+          };
+
+          // Used by the privacy page to let visitors change their mind.
+          window.analyticsConsent = {
+            get: read,
+            set: choose,
+            reset: () => {
+              const previous = read();
+              write(null);
+              if (previous === 'granted') {
+                clearCookies();
+                location.reload();
+                return;
+              }
+              const el = banner();
+              if (el) el.hidden = false;
+            },
+          };
+
+          const start = () => {
+            const el = banner();
+            if (!el) return;
+            el.querySelectorAll('[data-consent]').forEach((button) =>
+              button.addEventListener('click', () => choose(button.dataset.consent)),
+            );
+            const stored = read();
+            if (stored === 'granted') load();
+            else if (stored !== 'denied') el.hidden = false;
+          };
+
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+          else start();
+        })();
+      </script>
+    </>
+  )
+}
+
+<style>
+  .consent {
+    position: fixed;
+    inset: auto 16px 16px;
+    z-index: 10;
+    max-width: 720px;
+    margin-inline: auto;
+    padding: 14px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .consent[hidden] {
+    display: none;
+  }
+
+  .consent p {
+    margin: 0;
+    flex: 1 1 320px;
+  }
+
+  .choices {
+    display: flex;
+    gap: 10px;
+  }
+
+  button {
+    font: inherit;
+    min-width: 56px;
+    padding: 6px 14px;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+</style>
