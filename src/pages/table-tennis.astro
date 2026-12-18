@@ -1,0 +1,280 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { handicapSeasons, leagueSeasons, pct, status, winRateBySeason } from '../data/table-tennis';
+
+const seasons = winRateBySeason();
+const first = handicapSeasons[0];
+const last = handicapSeasons.at(-1)!;
+const fmt = (n: number) => (Number.isInteger(n) ? `${n}` : `${Math.floor(n)}½`);
+---
+
+<Base title="Table tennis" description="Ollie Troward's league table tennis record: win rate by season, and handicap progress in the summer leagues.">
+  <PageHeader prompt="cat table-tennis.log" title="Table tennis" lead="A record of my league table tennis, kept for me and anyone curious." />
+
+  <div class="log">
+    <p class="mono status"><span class="prompt">$</span> status: {status}</p>
+
+    <section aria-labelledby="league-h">
+      <h2 id="league-h" class="mono"><span aria-hidden="true">## </span>League win rate by season</h2>
+      <p class="note">Matches won, with each season's leagues combined.</p>
+      <ul class="bars" role="list">
+        {
+          seasons.map(({ season, played, won, rate }) => (
+            <li>
+              <span class="label mono">{season}</span>
+              <span class="track" aria-hidden="true">
+                <span class="fill" style={`width: ${rate}%`} />
+              </span>
+              <span class="value mono">
+                {rate}% <span class="faint">({won} of {played})</span>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">League seasons</caption>
+          <thead>
+            <tr>
+              <th scope="col">Season</th>
+              <th scope="col">League</th>
+              <th scope="col" class="num">Played</th>
+              <th scope="col" class="num">Won</th>
+              <th scope="col" class="num">Win rate</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              leagueSeasons.map((s) => (
+                <tr>
+                  <td class="mono">{s.season}</td>
+                  <td>
+                    {s.league}, {s.division}
+                    <span class="row-note">
+                      {s.club}, {s.team}
+                    </span>
+                    {s.note && <span class="row-note highlight">{s.note}</span>}
+                  </td>
+                  <td class="num mono">{s.played}</td>
+                  <td class="num mono">{s.won}</td>
+                  <td class="num mono">{pct(s.won, s.played)}%</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="handicap-h">
+      <h2 id="handicap-h" class="mono"><span aria-hidden="true">## </span>Handicap, summer leagues</h2>
+      <p class="note">
+        Lower is stronger. Handicaps are set so every match is close, so progress shows in the handicap rather than the
+        win rate: from {first.handicapStart} in {first.season} to {last.handicapEnd} by {last.season}. All at {last.club}, playing for {last.team}.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Handicap seasons</caption>
+          <thead>
+            <tr>
+              <th scope="col">Season</th>
+              <th scope="col">Handicap</th>
+              <th scope="col" class="num">Best</th>
+              <th scope="col" class="num"><abbr title="Won, drawn, lost">W–D–L</abbr></th>
+              <th scope="col" class="num">Points</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              handicapSeasons.map((s) => (
+                <tr>
+                  <td class="mono">{s.season}</td>
+                  <td class="mono">
+                    {s.handicapStart} → <strong>{s.handicapEnd}</strong>
+                  </td>
+                  <td class="num mono">{s.handicapBest}</td>
+                  <td class="num mono">
+                    {s.won}–{s.drawn}–{s.lost}
+                  </td>
+                  <td class="num mono">
+                    {fmt(s.points)} of {s.played * 2} <span class="faint">({pct(s.points, s.played * 2)}%)</span>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .log {
+    min-width: 0;
+    max-width: 820px;
+    padding-bottom: 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .status {
+    margin: 0;
+    padding: 14px 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  section {
+    min-width: 0;
+  }
+
+  h2 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .note {
+    margin: 0 0 20px;
+    color: var(--text-muted);
+    max-width: 680px;
+  }
+
+  .bars {
+    list-style: none;
+    margin: 0 0 28px;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+
+  .bars li {
+    display: grid;
+    grid-template-columns: 9.5em 1fr auto;
+    gap: 16px;
+    align-items: center;
+    font-size: 14px;
+  }
+
+  .label {
+    color: var(--text-muted);
+  }
+
+  .track {
+    height: 10px;
+    background: var(--border-subtle);
+    border-radius: 0 4px 4px 0;
+    overflow: hidden;
+  }
+
+  .fill {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    border-radius: 0 4px 4px 0;
+  }
+
+  .value {
+    color: var(--text);
+    min-width: 9em;
+  }
+
+  .faint {
+    color: var(--text-faint);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    /* Keeps a wide table scrolling inside its box instead of widening the page. */
+    contain: inline-size;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  th,
+  td {
+    padding: 10px 12px 10px 0;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  th {
+    color: var(--text-faint);
+    font-weight: 400;
+    font-size: 13px;
+  }
+
+  td {
+    color: var(--text-muted);
+  }
+
+  abbr {
+    text-decoration: none;
+  }
+
+  td strong {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .num {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .row-note {
+    display: block;
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--text-faint);
+    font-family: var(--font-sans);
+  }
+
+  .row-note.highlight {
+    color: var(--accent);
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 560px) {
+    .bars li {
+      grid-template-columns: 1fr auto;
+      row-gap: 6px;
+    }
+
+    .label {
+      grid-column: 1 / -1;
+    }
+
+    .value {
+      min-width: 0;
+    }
+
+    th,
+    td {
+      padding-right: 8px;
+    }
+  }
+</style>

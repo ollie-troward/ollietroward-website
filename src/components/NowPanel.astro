@@ -8,10 +8,18 @@ import { now } from '../data/now';
     <figcaption id="now-caption"><span class="prompt" aria-hidden="true">$</span> cat now.txt</figcaption>
     <dl>
       {
-        now.map(({ label, value }) => (
+        now.map(({ label, value, spark, href, ariaLabel }) => (
           <div>
             <dt>{label}:</dt>
-            <dd>{value}</dd>
+            <dd>
+              {href ? (
+                <a href={href} aria-label={ariaLabel}>
+                  {spark && <span class="spark">{spark}</span>} {value}
+                </a>
+              ) : (
+                value
+              )}
+            </dd>
           </div>
         ))
       }
@@ -66,6 +74,19 @@ import { now } from '../data/now';
 
   dt {
     font-weight: 400;
+  }
+
+  dd a {
+    color: var(--text);
+  }
+
+  dd a:hover {
+    color: var(--accent);
+  }
+
+  .spark {
+    color: var(--accent);
+    letter-spacing: 0.1em;
   }
 
   .cursor {
